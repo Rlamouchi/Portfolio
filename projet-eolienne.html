@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projet éolienne offshore – FMDS</title>
+<meta name="description" content="Analyse FMDS et maintenance prédictive de la chaîne de transmission d'une éolienne offshore flottante – ENSIT, GE3 AII, 2026-2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#035057"/><g stroke="#03BFB5" stroke-width="2.2" stroke-linecap="round"><path d="M16 14V27"/><path d="M16 13 16 4M16 13 8 18M16 13 24 18"/></g><circle cx="16" cy="13" r="2.2" fill="#ffffff"/></svg><span>Portfolio SdF · GE3 AII</span></a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="index.html#accueil">Accueil</a><a href="index.html#equipe">Équipe</a><a href="index.html#portfolio">Portfolio</a><a href="index.html#projets" class="on">Projets</a><a href="index.html#outils">Outils interactifs</a><a href="index.html#cours">Cours</a>
+  </nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div style="padding-bottom:clamp(30px,5vw,64px)">
+    <a class="crumb" href="index.html#projets">← Tous les projets</a>
+    <p class="kick">Projet 1 · Énergie · Rapport de fiabilité</p>
+    <h1 style="font-size:clamp(32px,4.2vw,48px)">Analyse FMDS et maintenance prédictive de la chaîne de transmission d'une éolienne offshore flottante</h1>
+    <p class="lead">Multiplicateur, roulements et génératrice : comment quantifier leur fiabilité, repérer les défaillances critiques, détecter un défaut de roulement, prédire sa durée de vie restante et choisir la maintenance la plus rentable quand chaque intervention dépend d'un navire et d'une fenêtre météo ?</p>
+    <div class="who"><span>Lilia Lazhari</span><span>Sinda Ben Othmen</span><span>Rayen Lamouchi</span><span>Encadrant : M. Fayçal Ben Hmida</span></div>
+    <div class="cta"><a class="btn p" href="docs/Rapport_FMDS_eolienne_offshore.pdf">Lire le rapport complet (PDF, 48 p.)</a><a class="btn g" href="#figures">Voir les figures</a></div>
+  </div>
+  <svg class="turb" viewBox="0 0 600 520" role="img" aria-label="Éolienne offshore flottante et sa chaîne de transmission : roulement principal, multiplicateur, génératrice">
+    <defs>
+      <linearGradient id="sw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#018076"/><stop offset="1" stop-color="#00363a"/></linearGradient>
+      <linearGradient id="tw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e4eef0"/><stop offset="1" stop-color="#b3c7ca"/></linearGradient>
+      <linearGradient id="bl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c7d8da"/></linearGradient>
+      <path id="blade" d="M0 0 C 6 -20 8 -60 3 -108 L -3 -108 C -6 -60 -7 -24 0 0Z"/>
+    </defs>
+    <rect x="0" y="380" width="600" height="140" fill="url(#sw)"/>
+    <path d="M0 382 Q25 374 50 382 T100 382 T150 382 T200 382 T250 382 T300 382 T350 382 T400 382 T450 382 T500 382 T550 382 T600 382" fill="none" stroke="#03BFB5" stroke-width="2" opacity=".7"/>
+    <path d="M0 404 Q30 398 60 404 T120 404 T180 404 T240 404 T300 404 T360 404 T420 404 T480 404 T540 404 T600 404" fill="none" stroke="#03BFB5" stroke-width="1" opacity=".35"/>
+    <g stroke="#5fa7a8" stroke-width="1.6" fill="none" opacity=".8"><path d="M262 420 Q200 470 120 512"/><path d="M398 420 Q460 470 540 512"/><path d="M330 428 Q332 480 336 512"/></g>
+    <path d="M255 398 L405 398 L405 410 L255 410Z" fill="#c4d4d6"/>
+    <g><rect x="248" y="360" width="28" height="64" rx="5" fill="#b9bcc0"/><rect x="384" y="360" width="28" height="64" rx="5" fill="#b9bcc0"/><rect x="316" y="366" width="28" height="64" rx="5" fill="#949398"/><rect x="248" y="360" width="8" height="64" fill="#fff" opacity=".35"/></g>
+    <path d="M323 372 L326 140 L334 140 L337 372Z" fill="url(#tw)"/>
+    <rect x="312" y="104" width="104" height="30" rx="9" fill="#eef5f6"/>
+    <rect x="312" y="126" width="104" height="8" rx="4" fill="#b3c7ca"/>
+    <rect x="340" y="110" width="14" height="16" rx="3" fill="#949398"/>
+    <rect x="360" y="108" width="28" height="20" rx="3" fill="#03BFB5"/>
+    <rect x="392" y="110" width="18" height="16" rx="3" fill="#035057"/>
+    <g class="blades"><use href="#blade" x="330" y="118" fill="url(#bl)"/><use href="#blade" x="330" y="118" fill="url(#bl)" transform="rotate(120 330 118)"/><use href="#blade" x="330" y="118" fill="url(#bl)" transform="rotate(240 330 118)"/></g>
+    <circle cx="322" cy="118" r="11" fill="#fff"/><circle cx="322" cy="118" r="4" fill="#b3c7ca"/>
+    <g stroke="#cfe7e6" stroke-width="1" fill="none"><path d="M347 126 L347 172 L452 172"/><path d="M374 128 L374 200 L452 200"/><path d="M401 126 L401 228 L452 228"/></g>
+    <g font-size="14" font-family="Hanken Grotesk,system-ui,sans-serif" fill="#fff"><circle cx="452" cy="172" r="3" fill="#949398"/><text x="460" y="177">Roulement principal</text><circle cx="452" cy="200" r="3" fill="#03BFB5"/><text x="460" y="205">Multiplicateur</text><circle cx="452" cy="228" r="3" fill="#cfe7e6"/><text x="460" y="233">Génératrice</text></g>
+  </svg>
+</div></section>
+
+<section class="band deep" style="padding-top:8px"><div class="wrap">
+  <div class="facts" style="margin-top:0">
+    <div><b>4,1 ans</b><span>MTTF de la chaîne en série jusqu'à la première défaillance (36 082 h), alors que chaque composant dépasse 90 000 h</span></div>
+    <div><b>83–93&nbsp;%</b><span>de l'indisponibilité vient du délai logistique, pas de la réparation elle-même</span></div>
+    <div><b>11 / 17</b><span>modes de défaillance avec une criticité C ≥ 16 à l'AMDEC</span></div>
+    <div><b class="a">−32&nbsp;%</b><span>de coût en prédictif dans le scénario de référence ; avec la qualité d'alerte observée sur PRONOSTIA, la préventive par âge devient moins chère</span></div>
+  </div>
+</div></section>
+
+<nav class="subnav" aria-label="Sections du projet"><div class="wrap">
+  <a href="#contexte">Contexte</a><a href="#systeme">Système</a><a href="#fmds">Indices FMDS</a><a href="#fiabilite">Fiabilité</a><a href="#amdec">AMDEC</a><a href="#diagnostic">Diagnostic</a><a href="#pronostic">Pronostic</a><a href="#decision">Décision</a><a href="#synthese">Synthèse</a><a href="#figures">Figures</a><a href="#equipe-projet">Équipe</a>
+</div></nav>
+
+<section class="band"><div class="wrap">
+
+  <article class="psec" id="contexte"><header><span class="n">1</span><h2>Contexte et problématique</h2></header><div>
+    <p>L'éolien offshore flottant exploite le vent des zones marines profondes, là où les fondations fixes ne sont plus possibles : la turbine repose sur une plate-forme flottante retenue par des lignes d'ancrage. La sûreté de fonctionnement y est critique pour trois raisons.</p>
+    <div class="grid g3" style="margin-bottom:18px">
+      <div class="card"><h3 style="font-size:17px;margin-top:0">Accès difficile et coûteux</h3><p class="muted small">Une intervention lourde demande un navire spécialisé et une fenêtre météo : l'attente peut dépasser de loin la réparation.</p></div>
+      <div class="card"><h3 style="font-size:17px;margin-top:0">Sollicitations variables</h3><p class="muted small">Vent turbulent, couple fluctuant, tangage et roulis de la plate-forme : charges et désalignements plus sévères qu'à terre.</p></div>
+      <div class="card"><h3 style="font-size:17px;margin-top:0">Enjeux économiques élevés</h3><p class="muted small">Chaque heure d'arrêt est une perte de production importante.</p></div>
+    </div>
+    <p>La chaîne de transmission (roulement principal, multiplicateur, arbre rapide, génératrice) regroupe des organes lourds, coûteux à remplacer et sensibles à la fatigue de contact. C'est le système étudié.</p>
+    <p class="pq">Comment, à partir de données de retour d'expérience et de surveillance, quantifier la fiabilité, la maintenabilité et la disponibilité de la chaîne, identifier les modes les plus critiques, détecter tôt un défaut de roulement, estimer sa durée de vie résiduelle et choisir la stratégie de maintenance la plus rentable en mer ?</p>
+    <h3>Objectifs</h3>
+    <ul>
+      <li>Estimer les indices FMDS (MTBF, MTTR, taux de défaillance et de réparation, disponibilité) à partir de données censurées.</li>
+      <li>Comparer les méthodes non paramétriques (Kaplan-Meier, Nelson-Aalen, noyaux) et paramétriques (Weibull, exponentielle ; EMV et MCO).</li>
+      <li>Réaliser l'AMDEC de la chaîne de transmission.</li>
+      <li>Mettre en œuvre un diagnostic (classification) et un pronostic (RUL) par apprentissage automatique.</li>
+      <li>Proposer une stratégie de maintenance fondée sur ces indicateurs.</li>
+    </ul>
+    <p class="small muted">Outils : Python (NumPy, SciPy, pandas, scikit-learn, Matplotlib), avec une étude complémentaire sous MATLAB.</p>
+  </div></article>
+
+  <article class="psec" id="systeme"><header><span class="n">2</span><h2>Système étudié et données simulées</h2></header><div>
+    <p>La chaîne transmet le couple du rotor, lent et élevé, à la génératrice, rapide. Elle est décomposée en huit composants et modélisée par un <b>diagramme de succès en série</b> : la défaillance d'un seul composant arrête la turbine, et R<sub>sys</sub>(t) est le produit des huit fiabilités.</p>
+    <div class="rbd" role="img" aria-label="Diagramme de succès en série des huit composants">
+      <span>RP<small>roulement principal</small></span><i></i><span>RPL<small>roul. planétaires</small></span><i></i><span>RAR<small>roul. arbre rapide</small></span><i></i><span>EPL<small>étage planétaire</small></span><i></i><span>EPA<small>étage parallèle</small></span><i></i><span>LUB<small>lubrification</small></span><i></i><span>RGE<small>roul. génératrice</small></span><i></i><span>BOB<small>bobinage</small></span>
+    </div>
+    <p>Aucune donnée d'exploitation de parc flottant n'étant publique, l'équipe a fixé des paramètres de simulation pour chaque composant, d'après ses mécanismes de défaillance supposés.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Code</th><th>Composant</th><th>Sous-système</th><th class="n">β</th><th class="n">η (h)</th><th class="n">Réparation (h)</th><th class="n">Délai logistique (h)</th></tr></thead>
+      <tbody>
+        <tr><td>RP</td><td>Roulement principal</td><td>Roulements</td><td class="n">2,0</td><td class="n">180 000</td><td class="n">120</td><td class="n">900</td></tr>
+        <tr><td>RPL</td><td>Roulements planétaires</td><td>Roulements</td><td class="n">2,4</td><td class="n">140 000</td><td class="n">96</td><td class="n">700</td></tr>
+        <tr><td>RAR</td><td>Roulements arbre rapide</td><td>Roulements</td><td class="n">1,8</td><td class="n">120 000</td><td class="n">48</td><td class="n">400</td></tr>
+        <tr><td>EPL</td><td>Étage planétaire</td><td>Multiplicateur</td><td class="n">2,8</td><td class="n">170 000</td><td class="n">150</td><td class="n">900</td></tr>
+        <tr><td>EPA</td><td>Étage parallèle</td><td>Multiplicateur</td><td class="n">2,2</td><td class="n">160 000</td><td class="n">72</td><td class="n">500</td></tr>
+        <tr><td>LUB</td><td>Lubrification / filtration</td><td>Multiplicateur</td><td class="n">1,0</td><td class="n">90 000</td><td class="n">12</td><td class="n">200</td></tr>
+        <tr><td>RGE</td><td>Roulements génératrice</td><td>Génératrice</td><td class="n">1,6</td><td class="n">110 000</td><td class="n">48</td><td class="n">400</td></tr>
+        <tr><td>BOB</td><td>Bobinage stator / rotor</td><td>Génératrice</td><td class="n">3,0</td><td class="n">180 000</td><td class="n">120</td><td class="n">600</td></tr>
+      </tbody>
+    </table></div>
+    <ul style="margin-top:16px">
+      <li><b>300 unités</b> suivies par composant, étude arrêtée à 80 000 h (9,1 ans), et 15&nbsp;% d'unités retirées au hasard : de <b>46&nbsp;% à 92&nbsp;% de censure</b> selon le composant, comme dans la réalité où la plupart des composants ne tombent pas en panne pendant l'observation.</li>
+      <li>Chaque panne coûte une réparation (loi log-normale) plus un délai logistique (loi exponentielle).</li>
+      <li>Modèle économique : turbine de 10 MW, facteur de charge 0,45, 90 €/MWh, soit <b>405 € de production perdue par heure d'arrêt</b>. Graine fixée : résultats reproductibles.</li>
+    </ul>
+  </div></article>
+
+  <article class="psec" id="fmds"><header><span class="n">3</span><h2>Indices FMDS de la chaîne</h2></header><div>
+    <p>Le MTBF de chaque composant est le MTTF de la loi de Weibull ajustée par maximum de vraisemblance (EMV) avec censure. Il est comparé à la méthode classique (temps cumulé divisé par le nombre de pannes), valable seulement pour un taux constant.</p>
+    <div class="scroll"><table class="tight">
+      <thead><tr><th>Comp.</th><th class="n">Pannes</th><th class="n">Censure</th><th class="n">MTBF classique (h)</th><th class="n">MTBF Weibull (h)</th><th class="n">MTBF référence (h)</th><th class="n">Réparation (h)</th><th class="n">Arrêt total (h)</th><th class="n">A<sub>op</sub></th></tr></thead>
+      <tbody>
+        <tr><td>RP</td><td class="n">45</td><td class="n">85,0&nbsp;%</td><td class="n">477 643</td><td class="n">157 829</td><td class="n">159 521</td><td class="n">144,8</td><td class="n">968,4</td><td class="n">99,39&nbsp;%</td></tr>
+        <tr><td>RPL</td><td class="n">60</td><td class="n">80,0&nbsp;%</td><td class="n">352 164</td><td class="n">128 645</td><td class="n">124 107</td><td class="n">126,7</td><td class="n">761,2</td><td class="n">99,41&nbsp;%</td></tr>
+        <tr><td>RAR</td><td class="n">97</td><td class="n">67,7&nbsp;%</td><td class="n">198 163</td><td class="n">116 093</td><td class="n">106 714</td><td class="n">56,0</td><td class="n">519,1</td><td class="n">99,55&nbsp;%</td></tr>
+        <tr><td>EPL</td><td class="n">35</td><td class="n">88,3&nbsp;%</td><td class="n">616 418</td><td class="n">145 438</td><td class="n">151 377</td><td class="n">190,7</td><td class="n">1 221,0</td><td class="n">99,17&nbsp;%</td></tr>
+        <tr><td>EPA</td><td class="n">43</td><td class="n">85,7&nbsp;%</td><td class="n">500 057</td><td class="n">144 053</td><td class="n">141 700</td><td class="n">73,9</td><td class="n">435,7</td><td class="n">99,70&nbsp;%</td></tr>
+        <tr><td>LUB</td><td class="n">163</td><td class="n">45,7&nbsp;%</td><td class="n">94 014</td><td class="n">95 735</td><td class="n">90 000</td><td class="n">14,4</td><td class="n">204,5</td><td class="n">99,79&nbsp;%</td></tr>
+        <tr><td>RGE</td><td class="n">115</td><td class="n">61,7&nbsp;%</td><td class="n">162 462</td><td class="n">97 887</td><td class="n">98 623</td><td class="n">53,2</td><td class="n">434,6</td><td class="n">99,56&nbsp;%</td></tr>
+        <tr><td>BOB</td><td class="n">25</td><td class="n">91,7&nbsp;%</td><td class="n">898 627</td><td class="n">117 983</td><td class="n">160 736</td><td class="n">122,2</td><td class="n">780,0</td><td class="n">99,34&nbsp;%</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Ce qu'il faut retenir</h3>
+    <ul>
+      <li><b>Le MTBF classique est fortement biaisé.</b> Pour le roulement principal, il donne 477 643 h contre 159 521 h attendus, presque trois fois trop : avec 85&nbsp;% de censure et de l'usure, diviser par le petit nombre de pannes surestime la durée de vie. Pour la lubrification (β ≈ 1), il reste correct.</li>
+      <li><b>Le MTBF Weibull est à moins de 9&nbsp;% de la référence</b> pour sept composants sur huit. Exception : le bobinage (−27&nbsp;%), avec seulement 25 pannes observées.</li>
+      <li><b>La logistique domine l'indisponibilité</b> : 83 à 93&nbsp;% du temps d'arrêt. Pour l'étage planétaire, la réparation dure 191 h, mais l'arrêt total atteint 1 221 h.</li>
+      <li><b>La chaîne en série est bien moins fiable que ses composants</b> : MTTF de 36 082 h (4,12 ans) pour des composants neufs, R<sub>sys</sub>(1 an) = 0,879 et R<sub>sys</sub>(5 ans) = 0,335. En régime permanent : 0,575 défaillance par éolienne et par an, et une disponibilité opérationnelle de 95,98&nbsp;%.</li>
+    </ul>
+    <div class="infig"><figure class="fig2" tabindex="0" data-f="f3-1"><img src="img/eolienne/f3-1.jpg" alt="Fiabilité des composants et du système, taux de défaillance et impact de la logistique" loading="lazy"><figcaption><b>Fig. 3.1</b> · Fiabilité des composants et du système série, taux de défaillance estimés et impact de la logistique offshore sur la disponibilité.</figcaption></figure></div>
+  </div></article>
+
+  <article class="psec" id="fiabilite"><header><span class="n">4</span><h2>Estimation de la fiabilité avec censure</h2></header><div>
+    <p>Kaplan-Meier (avec l'intervalle de Greenwood), Nelson-Aalen et un estimateur à noyau décrivent les données sans hypothèse de loi. Weibull et exponentielle sont ajustées par EMV et par moindres carrés (MCO), avec des intervalles de confiance bootstrap à 95&nbsp;%.</p>
+    <ul>
+      <li><b>L'EMV est plus proche des valeurs de référence que les MCO</b>, qui n'utilisent que les points de défaillance : pour l'étage parallèle, les MCO donnent η = 214 574 h contre 160 000 h (EMV : 162 383 h).</li>
+      <li><b>Weibull est retenue pour sept composants sur huit</b> selon l'AIC et le BIC ; l'exponentielle pour la lubrification, dont le taux est constant.</li>
+      <li><b>La durée B10</b> (10&nbsp;% de pannes) guide le préventif : la lubrification (1,1 an), les roulements de génératrice (3,7 ans) et de l'arbre rapide (3,9 ans) sont les plus précoces ; le bobinage (9,3 ans) et l'étage planétaire (8,2 ans) les plus tardifs.</li>
+    </ul>
+    <h3>Validation sur trois jeux de données réels</h3>
+    <p>Les mêmes estimateurs sont appliqués à trois jeux de durées de vie réels et censurés (bibliothèque Python reliability, analysés avec lifelines). Ils ne concernent pas l'éolien : ils valident la méthode.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Jeu de données</th><th class="n">Unités</th><th class="n">Censure</th><th class="n">β estimé [IC 95&nbsp;%]</th><th>Lecture</th></tr></thead>
+      <tbody>
+        <tr><td>Composant automobile</td><td class="n">31</td><td class="n">67,7&nbsp;%</td><td class="n">1,15 [0,80 ; 2,27]</td><td>Taux à peu près constant : l'exponentielle est retenue, comme pour la lubrification</td></tr>
+        <tr><td>Lot avec défauts de jeunesse</td><td class="n">13 645</td><td class="n">90,1&nbsp;%</td><td class="n">0,68 [0,66 ; 0,70]</td><td>Taux décroissant, mortalité infantile ; aucune des deux lois ne suit Kaplan-Meier (mélange de populations)</td></tr>
+        <tr><td>Kilométrage à la défaillance</td><td class="n">100</td><td class="n">0&nbsp;%</td><td class="n">3,14 [2,80 ; 3,65]</td><td>Usure nette, comme les roulements et engrenages</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Étude complémentaire sous MATLAB</h3>
+    <p>Une simulation indépendante sous MATLAB, avec les mêmes paramètres initiaux, retrouve les mêmes tendances : disponibilité opérationnelle de <b>95,85&nbsp;%</b> (Python : 95,98&nbsp;%) et <b>0,578</b> panne par an (Python : 0,575).</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Comp.</th><th class="n">MTBF Python (h)</th><th class="n">MTBF MATLAB (h)</th><th class="n">Écart</th></tr></thead>
+      <tbody>
+        <tr><td>RP</td><td class="n">157 829</td><td class="n">145 360</td><td class="n">7,9&nbsp;%</td></tr>
+        <tr><td>RPL</td><td class="n">128 645</td><td class="n">128 810</td><td class="n">0,1&nbsp;%</td></tr>
+        <tr><td>RAR</td><td class="n">116 093</td><td class="n">93 952</td><td class="n">19,1&nbsp;%</td></tr>
+        <tr><td>EPL</td><td class="n">145 438</td><td class="n">173 630</td><td class="n">19,4&nbsp;%</td></tr>
+        <tr><td>EPA</td><td class="n">144 053</td><td class="n">123 890</td><td class="n">14,0&nbsp;%</td></tr>
+        <tr><td>LUB</td><td class="n">95 735</td><td class="n">97 553</td><td class="n">1,9&nbsp;%</td></tr>
+        <tr><td>RGE</td><td class="n">97 887</td><td class="n">87 428</td><td class="n">10,7&nbsp;%</td></tr>
+        <tr><td>BOB</td><td class="n">117 983</td><td class="n">194 020</td><td class="n">64,5&nbsp;%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:8px">L'écart le plus fort concerne le bobinage, très censuré. Les deux études utilisent des échantillons simulés indépendamment, ce qui explique une partie des différences.</p>
+    <div class="infig two">
+      <figure class="fig2" tabindex="0" data-f="f4-1"><img src="img/eolienne/f4-1.jpg" alt="Kaplan-Meier, Weibull et exponentielle pour trois composants" loading="lazy"><figcaption><b>Fig. 4.1</b> · Kaplan-Meier, Weibull et exponentielle (EMV) pour RAR, EPL et LUB.</figcaption></figure>
+      <figure class="fig2" tabindex="0" data-f="f4-4"><img src="img/eolienne/f4-4.jpg" alt="Estimation de la fiabilité sous MATLAB" loading="lazy"><figcaption><b>Fig. 4.4</b> · Kaplan-Meier et Weibull pour les huit composants, sous MATLAB.</figcaption></figure>
+    </div>
+  </div></article>
+
+  <article class="psec" id="amdec"><header><span class="n">5</span><h2>AMDEC de la chaîne de transmission</h2></header><div>
+    <p>Dix-sept modes de défaillance sont analysés sur les huit composants. La criticité vaut <b>C = F × G × N</b> : F (1 à 4) vient du taux de défaillance estimé, G (1 à 5) de l'indisponibilité moyenne, N (1 à 4) d'un jugement d'expert sur la surveillance disponible. Les grilles du cours, faites pour des arrêts de quelques heures, ont été adaptées à l'offshore, où chaque arrêt dure des centaines d'heures. Le défaut d'isolement du bobinage est forcé à G = 5 (risque d'incendie).</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Comp.</th><th>Mode de défaillance</th><th>Cause</th><th class="n">F</th><th class="n">G</th><th class="n">N</th><th class="n">C</th><th>Niveau</th></tr></thead>
+      <tbody id="amdecT"></tbody>
+    </table></div>
+    <h3>Actions selon la criticité</h3>
+    <div class="scroll"><table>
+      <tbody>
+        <tr><td><span class="lv i">C ≥ 20</span></td><td>Amélioration de la conception ou surveillance renforcée</td></tr>
+        <tr><td><span class="lv e">16 ≤ C &lt; 20</span></td><td>Maintenance préventive conditionnelle</td></tr>
+        <tr><td><span class="lv n">12 &lt; C &lt; 16</span></td><td>Surveillance et maintenance préventive adaptée</td></tr>
+        <tr><td><span class="lv n">C ≤ 12</span></td><td>Maintenance corrective lorsque les risques le permettent</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:14px"><b>11 modes sur 17 ont une criticité C ≥ 16</b>, dont 8 de niveau interdit. Beaucoup concernent les roulements et les engrenages, détectables par analyse vibratoire : cela justifie un système de surveillance conditionnelle (CMS).</p>
+  </div></article>
+
+  <article class="psec" id="diagnostic"><header><span class="n">6</span><h2>Diagnostic d'un roulement par vibrations</h2></header><div>
+    <p>750 signaux d'accélération sont simulés pour un roulement de l'arbre rapide (environ 1 500 tr/min, 20 kHz) en trois classes : sain, défaut de bague extérieure (BPFO) et défaut de bague intérieure (BPFI), avec bruit, engrènement, balourd et charge variable. Huit caractéristiques sont extraites : RMS, kurtosis, facteur de crête, asymétrie, pic-à-pic, facteur de forme et énergie du spectre d'enveloppe autour de la BPFO et de la BPFI.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Modèle</th><th class="n">Précision test</th><th class="n">Validation croisée 5 plis</th><th class="n">Sans spectre d'enveloppe</th></tr></thead>
+      <tbody>
+        <tr><td>SVM (RBF)</td><td class="n">84,4&nbsp;%</td><td class="n">86,5 ± 2,2&nbsp;%</td><td class="n">74,5&nbsp;%</td></tr>
+        <tr><td>Arbre de décision</td><td class="n">84,9&nbsp;%</td><td class="n">85,2 ± 1,9&nbsp;%</td><td class="n">72,7&nbsp;%</td></tr>
+        <tr class="hi"><td>Forêt aléatoire</td><td class="n">87,1&nbsp;%</td><td class="n">87,5 ± 2,3&nbsp;%</td><td class="n">74,3&nbsp;%</td></tr>
+      </tbody>
+    </table></div>
+    <ul style="margin-top:14px">
+      <li>Aucun signal sain n'est classé en défaut ; 5 signaux en défaut sur 150 sont classés sains, sans doute des défauts naissants.</li>
+      <li>La confusion porte surtout sur la localisation du défaut (bague extérieure ou intérieure).</li>
+      <li>Le spectre d'enveloppe apporte 12 à 13 points de précision. Les caractéristiques les plus utiles sont l'énergie à la BPFO, le kurtosis et le facteur de crête.</li>
+    </ul>
+    <h3>Validation sur données réelles : CWRU Bearing Data Center</h3>
+    <p>La même chaîne est appliquée aux vibrations réelles du CWRU (roulement SKF 6205, défauts de 0,007 à 0,021 pouce, quatre charges). Quatre protocoles de plus en plus sévères sont comparés.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Modèle</th><th class="n">Fenêtres mélangées</th><th class="n">Par enregistrement</th><th class="n">Charge 3 ch inconnue</th><th class="n">Taille de défaut inconnue (moy.)</th></tr></thead>
+      <tbody>
+        <tr><td>SVM (RBF)</td><td class="n">100&nbsp;%</td><td class="n">100&nbsp;%</td><td class="n">100&nbsp;%</td><td class="n">54,7&nbsp;%</td></tr>
+        <tr><td>Arbre de décision</td><td class="n">98,7&nbsp;%</td><td class="n">95,5&nbsp;%</td><td class="n">93,6&nbsp;%</td><td class="n">61,8&nbsp;%</td></tr>
+        <tr><td>Forêt aléatoire</td><td class="n">100&nbsp;%</td><td class="n">99,7&nbsp;%</td><td class="n">99,0&nbsp;%</td><td class="n">58,1&nbsp;%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:16px">Un modèle presque parfait sur une charge jamais vue peut manquer un défaut dont la taille n'a pas été apprise : pour la taille de 0,014 pouce, 49 à 51&nbsp;% des fenêtres en défaut sont classées saines.</p>
+  </div></article>
+
+  <article class="psec" id="pronostic"><header><span class="n">7</span><h2>Pronostic de la durée de vie résiduelle (RUL)</h2></header><div>
+    <p>Soixante trajectoires de roulement jusqu'à la défaillance sont simulées (un point par jour, durées de vie de 150 à 1 501 jours). Quatre modèles prédisent la RUL, plafonnée à 120 jours, avec une validation par unité (45 unités d'apprentissage, 15 de test).</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Modèle</th><th class="n">RMSE globale</th><th class="n">MAE globale</th><th class="n">RMSE zone dégradée</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td>Régression linéaire</td><td class="n">14,4 j</td><td class="n">7,0 j</td><td class="n">29,9 j</td></tr>
+        <tr><td>Forêt aléatoire</td><td class="n">15,4 j</td><td class="n">5,9 j</td><td class="n">33,8 j</td></tr>
+        <tr><td>Gradient boosting</td><td class="n">15,1 j</td><td class="n">6,0 j</td><td class="n">33,0 j</td></tr>
+        <tr><td>Réseau de neurones (MLP)</td><td class="n">14,7 j</td><td class="n">6,1 j</td><td class="n">31,4 j</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:14px">La RUL reste imprécise près de la panne. <b>Une règle d'alerte sur un indicateur de santé est plus robuste</b> : avec « RMS relative &gt; 2 », aucune panne n'est manquée et l'alerte arrive en moyenne 144 jours avant (au moins 36 jours), assez pour mobiliser un navire. L'alerte consomme en moyenne 77,7&nbsp;% de la vie : on sacrifie 22&nbsp;% de vie utile pour éviter la panne.</p>
+    <h3>Validation sur données réelles : PRONOSTIA (FEMTO-ST)</h3>
+    <p>Sept roulements réels menés jusqu'à la rupture (1 800 tr/min, 4 000 N) : leurs durées de vie vont de 2,42 h à 7,79 h, plus d'un facteur 3 pour des roulements identiques. Le RMS reste plat presque toute la vie puis monte brutalement : il n'y a pas de courbe de dégradation unique.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Règle d'alerte (avance utile ≥ 30 min)</th><th class="n">Utiles</th><th class="n">Tardives</th><th class="n">Manquées</th><th class="n">Prématurées</th></tr></thead>
+      <tbody>
+        <tr><td>RMS relative &gt; 2</td><td class="n">3 / 7</td><td class="n">4</td><td class="n">0</td><td class="n">0</td></tr>
+        <tr><td>RMS relative &gt; 3</td><td class="n">2 / 7</td><td class="n">3</td><td class="n">2</td><td class="n">0</td></tr>
+        <tr><td>RMS relative &gt; 5</td><td class="n">1 / 7</td><td class="n">2</td><td class="n">4</td><td class="n">0</td></tr>
+        <tr><td>RUL lissée prédite &lt; 60 min</td><td class="n">3 / 7</td><td class="n">2</td><td class="n">0</td><td class="n">2</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:16px">Sur données réelles, <b>4 roulements sur 7 n'obtiennent pas d'alerte utile</b>, contre 10&nbsp;% d'échec supposés dans la simulation. La RMSE en zone dégradée est de 40 à 49 min pour une plage de 120 min.</p>
+  </div></article>
+
+  <article class="psec" id="decision"><header><span class="n">8</span><h2>Décision de maintenance</h2></header><div>
+    <p>Trois stratégies sont comparées en k€ par éolienne et par an. Une panne coûte le coût direct plus la production perdue pendant la réparation et le délai logistique ; une intervention préventive est planifiée dans une fenêtre météo choisie (délai réduit à 15&nbsp;%). La prédictive reprend la fraction de vie à l'alerte (77,7&nbsp;%), 10&nbsp;% d'alertes manquées, un surcoût d'intervention de 10&nbsp;% et un CMS à 15&nbsp;k€/an.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Stratégie (chaîne complète)</th><th class="n">Coût</th><th class="n">Pannes / an</th><th class="n">Arrêt / an</th><th class="n">Disponibilité</th><th class="n">Gain</th></tr></thead>
+      <tbody>
+        <tr><td>Corrective pure</td><td class="n">306,7&nbsp;k€</td><td class="n">0,58</td><td class="n">360 h</td><td class="n">95,89&nbsp;%</td><td class="n">–</td></tr>
+        <tr><td>Préventive par âge</td><td class="n">260,8&nbsp;k€</td><td class="n">0,36</td><td class="n">275 h</td><td class="n">96,86&nbsp;%</td><td class="n">−14,9&nbsp;%</td></tr>
+        <tr class="hi"><td>Prédictive (CMS + RUL)</td><td class="n">207,8&nbsp;k€</td><td class="n">0,15</td><td class="n">168 h</td><td class="n">98,09&nbsp;%</td><td class="n">−32,2&nbsp;%</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:14px">Sept composants sur huit sont mieux traités en prédictif ; la lubrification reste en corrective (β ≈ 1, pas de signe précurseur). Plus le délai logistique est long, plus la prédictive gagne : 18&nbsp;% d'économie quand le délai est divisé par 4, 47&nbsp;% quand il est multiplié par 3.</p>
+    <h3>Et si l'alerte est moins fiable ?</h3>
+    <p>Le scénario de référence suppose 10&nbsp;% d'alertes inutilisables ; PRONOSTIA en montre 57&nbsp;%. Coût de la stratégie prédictive selon cette proportion :</p>
+    <div class="bars" role="img" aria-label="Coût prédictif selon la part d'alertes inutilisables, comparé à la préventive par âge à 261 k€">
+      <div><span>10&nbsp;% (référence)</span><em><i style="width:64.6%"></i></em><b>208&nbsp;k€</b></div>
+      <div><span>30&nbsp;%</span><em><i style="width:73.9%"></i></em><b>238&nbsp;k€</b></div>
+      <div><span>57&nbsp;% (PRONOSTIA)</span><em><i style="width:85.1%;background:#c25e00"></i></em><b>274&nbsp;k€</b></div>
+      <div><span>80&nbsp;%</span><em><i style="width:93.2%;background:#c25e00"></i></em><b>300&nbsp;k€</b></div>
+      <div><span>100&nbsp;%</span><em><i style="width:100%;background:#c25e00"></i></em><b>322&nbsp;k€</b></div>
+      <div><span class="muted">Préventive par âge</span><em><i style="width:81.1%;background:var(--grey)"></i></em><b>261&nbsp;k€</b></div>
+    </div>
+    <p class="note">Avec la qualité d'alerte observée sur PRONOSTIA, la <b>préventive par âge devient la stratégie la moins chère</b>. L'intérêt du prédictif dépend d'alertes fiables et assez anticipées pour couvrir le délai logistique.</p>
+  </div></article>
+
+  <article class="psec" id="synthese"><header><span class="n">9</span><h2>Synthèse, recommandations et limites</h2></header><div>
+    <p>Weibull représente bien l'usure, et la surveillance conditionnelle oriente les décisions. Mais les validations réelles nuancent la simulation, surtout pour les défauts inconnus et la prédiction de la RUL : l'avantage économique du prédictif exige des alertes fiables et anticipées.</p>
+    <h3>Recommandations</h3>
+    <ol>
+      <li>Déployer une surveillance vibratoire (CMS) en priorité sur l'étage planétaire, les roulements planétaires et les roulements de l'arbre rapide.</li>
+      <li>Calibrer des seuils d'alerte sur des indicateurs de santé, avec au moins 30 jours d'avance pour mobiliser le navire.</li>
+      <li>Réduire le délai logistique (stock de pièces critiques, contrat navire, planification saisonnière) : c'est le premier levier de disponibilité.</li>
+      <li>Garder la lubrification en corrective, avec un contrôle périodique de l'huile.</li>
+      <li>Contrôler l'isolement du bobinage et renforcer sa protection contre l'humidité marine.</li>
+    </ol>
+    <h3>Limites</h3>
+    <ul>
+      <li>Les chiffres de l'éolienne viennent de données simulées à partir d'hypothèses ; les jeux réels utilisés (durées de vie génériques, CWRU, PRONOSTIA) ne concernent pas des éoliennes.</li>
+      <li>Le modèle série suppose des composants indépendants et remis à neuf après réparation.</li>
+      <li>Peu d'unités de test : 15 en simulation, 7 roulements pour PRONOSTIA. Les coûts et la répartition des modes de l'AMDEC sont des jugements d'expert.</li>
+    </ul>
+    <h3>Perspectives</h3>
+    <p>Données d'exploitation réelles (SCADA, CMS d'un parc), pronostic par LSTM ou modèles de survie avec covariables, mouvements de la plate-forme comme covariables de charge, risques concurrents entre modes, et un jumeau numérique avec tableau de bord de suivi.</p>
+  </div></article>
+
+</div></section>
+
+<section class="band alt" id="figures"><div class="wrap">
+  <h2>Figures du rapport</h2>
+  <p class="lead">Les 21 figures du rapport, classées par étape. Cliquez sur une figure pour l'agrandir.</p>
+  <div class="filt" id="filt" role="group" aria-label="Filtrer les figures"></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band" id="equipe-projet"><div class="wrap">
+  <h2>L'équipe du projet</h2>
+  <p class="lead">Élèves ingénieurs GE3 AII, ENSIT. Projet réalisé dans le cadre de la matière Sûreté et maintenance industrielle, encadré par M. Fayçal Ben Hmida.</p>
+  <div class="team" data-team="lilia-lazhari,sinda-ben-othmen,rayen-lamouchi"></div>
+  <div class="next" style="margin-top:40px">
+    <a class="btn l" href="index.html#projets">← Tous les projets</a>
+    <a class="btn p" href="projet-turboreacteur.html">Projet suivant : turboréacteur →</a>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <div><b>Portfolio SdF · GE3 AII</b><br><span>École Nationale Supérieure d'Ingénieurs de Tunis · 5, avenue Taha Hussein, Tunis · 2026 – 2027</span></div>
+  <div class="logo"><img src="img/ensit.png" alt="ENSIT" width="160" height="50"></div>
+</div></footer>
+
+<script>
+window.FIGDIR = 'img/eolienne/';
+window.FIGS = [
+  ['f3-1', 'FMDS', 'Fig. 3.1', "Fiabilité des composants et du système série, taux de défaillance estimés et impact de la logistique offshore sur la disponibilité."],
+  ['f4-1', 'Fiabilité', 'Fig. 4.1', "Kaplan-Meier, Weibull (EMV), exponentielle (EMV) et valeurs de référence de la simulation."],
+  ['f4-2', 'Fiabilité', 'Fig. 4.2', "RAR : taux de défaillance cumulé, taux instantané estimé par noyau et diagramme de Weibull (EMV et MCO)."],
+  ['f4-3', 'Fiabilité', 'Fig. 4.3', "Données réelles censurées : Kaplan-Meier, Weibull, exponentielle et Nelson-Aalen."],
+  ['f4-4', 'MATLAB', 'Fig. 4.4', "Estimation de la fiabilité par Kaplan-Meier et Weibull sous MATLAB."],
+  ['f4-5', 'MATLAB', 'Fig. 4.5', "Fiabilité globale de la chaîne de transmission sous MATLAB."],
+  ['f4-6', 'MATLAB', 'Fig. 4.6', "Disponibilités intrinsèque et opérationnelle des composants."],
+  ['f5-1', 'AMDEC', 'Fig. 5.1', "Hiérarchisation des modes par criticité (seuils 12, 16 et 20) et matrice fréquence–gravité."],
+  ['f6-1', 'Diagnostic', 'Fig. 6.1', "Signaux temporels et spectres d'enveloppe simulés pour les trois classes."],
+  ['f6-2', 'Diagnostic', 'Fig. 6.2', "Matrices de confusion sur l'échantillon de test (225 signaux)."],
+  ['f6-3', 'Diagnostic', 'Fig. 6.3', "CWRU (données réelles) : signaux et spectres d'enveloppe, raies BPFO et BPFI."],
+  ['f6-4', 'Diagnostic', 'Fig. 6.4', "CWRU : distribution des caractéristiques par classe."],
+  ['f6-5', 'Diagnostic', 'Fig. 6.5', "CWRU : matrices de confusion sur la charge 3 ch, jamais vue à l'apprentissage."],
+  ['f6-6', 'Diagnostic', 'Fig. 6.6', "CWRU : importance des caractéristiques (forêt aléatoire)."],
+  ['f7-1', 'Pronostic', 'Fig. 7.1', "Indicateurs de santé, RUL prédite et comparaison des modèles."],
+  ['f7-2', 'Pronostic', 'Fig. 7.2', "Régression linéaire : RUL prédite contre RUL vraie et avance d'alerte par unité."],
+  ['f7-3', 'Pronostic', 'Fig. 7.3', "PRONOSTIA : RMS brut, RMS lissé et valeur crête jusqu'à la rupture."],
+  ['f7-4', 'Pronostic', 'Fig. 7.4', "PRONOSTIA : RUL vraie et prédite pour chaque roulement laissé de côté."],
+  ['f7-5', 'Pronostic', 'Fig. 7.5', "PRONOSTIA : avance d'alerte de quatre règles sur les sept roulements."],
+  ['f8-1', 'Décision', 'Fig. 8.1', "Coût selon l'âge de remplacement, coût par stratégie et sensibilité au délai logistique."],
+  ['f8-2', 'Décision', 'Fig. 8.2', "Sensibilité du coût à la probabilité d'alerte inutilisable, scénarios S0 à S7."]
+];
+{
+const amdec = [
+  ['BOB', "Défaut d'isolement / court-circuit", 'Humidité marine, vieillissement thermique', 4, 5, 3],
+  ['EPL', 'Pitting des dentures', 'Surcharge, huile dégradée', 3, 5, 3],
+  ['RPL', 'Micro-pitting / écaillage', 'Charges variables, glissement', 3, 4, 3],
+  ['EPL', 'Rupture de dent', 'Surcharge, fissure de pied de dent', 2, 5, 3],
+  ['RGE', 'Cannelures électriques (fluting)', 'Courants de mode commun (convertisseur)', 3, 3, 3],
+  ['RP', 'Écaillage des bagues', 'Fatigue de contact, désalignement (flexion plate-forme)', 3, 4, 2],
+  ['RGE', 'Écaillage roulement génératrice', 'Fatigue, courants de palier', 4, 3, 2],
+  ['RPL', 'Faux-brinelling', "Vibrations à l'arrêt, mouvement plate-forme", 2, 4, 3],
+  ['RAR', 'Écaillage bague intérieure', 'Fatigue, surcouples, courants parasites', 3, 3, 2],
+  ['EPA', 'Usure / pitting des dentures', 'Lubrification, désalignement', 3, 3, 2],
+  ['BOB', 'Surchauffe des enroulements', 'Défaut de refroidissement, surcharge', 2, 4, 2],
+  ['RP', 'Grippage / échauffement', 'Perte de lubrification', 1, 4, 3],
+  ['RAR', 'Fissures axiales (WEC)', 'Hydrogène, transitoires de couple', 1, 3, 4],
+  ['RAR', 'Rupture de cage', 'Survitesse, lubrification insuffisante', 2, 3, 2],
+  ['EPA', 'Rupture de dent', 'Surcharge', 2, 3, 2],
+  ['LUB', 'Colmatage du filtre', 'Contamination particulaire', 4, 2, 1],
+  ['LUB', 'Panne de pompe à huile', 'Usure, défaut électrique', 3, 2, 1]
+];
+document.getElementById('amdecT').innerHTML = amdec.map(r => {
+  const c = r[3] * r[4] * r[5];
+  const lv = c >= 20 ? '<span class="lv i">Interdite</span>' : c >= 16 ? '<span class="lv e">Élevée</span>' : '<span class="lv n">Négligeable</span>';
+  return `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td><td class="n">${r[5]}</td><td class="n"><b>${c}</b></td><td>${lv}</td></tr>`;
+}).join('');
+}
+</script>
+<script src="common.js"></script>
+</body>
+</html>

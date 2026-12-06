@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projet turboréacteur – FMDS</title>
+<meta name="description" content="Analyse FMDS et maintenance prédictive d'un turboréacteur d'avion : dégradation du compresseur haute pression, données NASA C-MAPSS FD001 – ENSIT, GE3 AII, 2026-2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.jet{width:100%;height:auto;aspect-ratio:600/330;display:block;margin-bottom:clamp(24px,4vw,48px)}
+.eqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:8px 0 18px}
+.eqs div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.eqs span{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.eqs b{font-family:"Cambria Math","Times New Roman",serif;font-weight:400;font-size:18px;white-space:nowrap}
+.up{color:#b3261e;font-weight:600}.dn{color:var(--link);font-weight:600}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#035057"/><g stroke="#03BFB5" stroke-width="2.2" stroke-linecap="round"><path d="M16 14V27"/><path d="M16 13 16 4M16 13 8 18M16 13 24 18"/></g><circle cx="16" cy="13" r="2.2" fill="#ffffff"/></svg><span>Portfolio SdF · GE3 AII</span></a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="index.html#accueil">Accueil</a><a href="index.html#equipe">Équipe</a><a href="index.html#portfolio">Portfolio</a><a href="index.html#projets" class="on">Projets</a><a href="index.html#outils">Outils interactifs</a><a href="index.html#cours">Cours</a>
+  </nav>
+</div></header>
+
+<section class="hero" style="padding-bottom:0"><div class="wrap" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center">
+  <div style="padding-bottom:clamp(30px,5vw,64px)">
+    <a class="crumb" href="index.html#projets">← Tous les projets</a>
+    <p class="kick">Projet 2 · Aéronautique · Rapport de projet</p>
+    <h1 style="font-size:clamp(32px,4.2vw,48px)">Analyse FMDS et maintenance prédictive d'un turboréacteur d'avion</h1>
+    <p class="lead">Dégradation du compresseur haute pression, à partir des données NASA C-MAPSS (sous-ensemble FD001) : estimer la fiabilité du moteur et prédire combien de cycles de vol il lui reste avant la panne.</p>
+    <div class="who"><span>Mohamed Anes Chelbi</span><span>Nourhene Ghodhbene</span><span>Encadrant : M. Fayçal Ben Hmida</span></div>
+    <div class="cta"><a class="btn p" href="docs/Rapport_FMDS_turboreacteur.pdf">Lire le rapport complet (PDF, 38 p.)</a><a class="btn g" href="#figures">Voir les figures</a></div>
+  </div>
+  <svg class="jet" viewBox="0 0 600 330" role="img" aria-label="Schéma d'un turboréacteur double flux : soufflante, compresseur basse pression, compresseur haute pression mis en évidence, chambre de combustion, turbine et tuyère">
+    <defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#03BFB5"/></marker></defs>
+    <text x="242" y="28" text-anchor="middle" font-size="14" font-family="Hanken Grotesk,system-ui,sans-serif" fill="#7fe3dd">Station 30 · T30, P30, Ps30</text>
+    <path d="M242 36 V60" stroke="#7fe3dd" stroke-width="1" fill="none"/>
+    <path d="M70 72 Q300 52 540 92 L540 106 Q300 74 84 88Z" fill="#dfeaec"/>
+    <path d="M70 228 Q300 248 540 208 L540 194 Q300 226 84 212Z" fill="#dfeaec"/>
+    <g stroke="#03BFB5" stroke-width="2" fill="none" opacity=".7" marker-end="url(#ar)"><path d="M10 115 H56"/><path d="M10 150 H52"/><path d="M10 185 H56"/><path d="M170 100 H500"/><path d="M170 200 H500"/><path d="M536 150 H592"/></g>
+    <path d="M150 116 L460 124 L530 150 L460 176 L150 184Z" fill="#035057"/>
+    <path d="M110 150 H470" stroke="#5fa7a8" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <path d="M66 150 Q66 128 96 122 L106 150 L96 178 Q66 172 66 150Z" fill="#ffffff"/>
+    <ellipse cx="118" cy="150" rx="11" ry="64" fill="#949398"/><ellipse cx="115" cy="150" rx="4" ry="60" fill="#b9bcc0"/>
+    <g fill="#b9bcc0"><rect x="160" y="127" width="8" height="46" rx="2"/><rect x="174" y="128" width="8" height="44" rx="2"/><rect x="188" y="129" width="8" height="42" rx="2"/></g>
+    <g fill="#03BFB5"><rect x="212" y="130" width="7" height="40" rx="2"/><rect x="224" y="131.5" width="7" height="37" rx="2"/><rect x="236" y="133" width="7" height="34" rx="2"/><rect x="248" y="134.5" width="7" height="31" rx="2"/><rect x="260" y="136" width="7" height="28" rx="2"/><rect x="272" y="137.5" width="7" height="25" rx="2"/></g>
+    <rect x="292" y="136" width="46" height="28" rx="9" fill="#f0b46a"/><path d="M302 150 Q314 140 326 150 Q314 160 302 150Z" fill="#fff3df"/>
+    <g fill="#6f7378"><rect x="350" y="134" width="8" height="32" rx="2"/><rect x="364" y="132.5" width="8" height="35" rx="2"/><rect x="378" y="131" width="8" height="38" rx="2"/></g>
+    <g stroke="#cfe7e6" stroke-width="1" fill="none"><path d="M118 214 V258"/><path d="M174 173 V284"/><path d="M242 170 V258"/><path d="M315 164 V284"/><path d="M368 169 V258"/><path d="M495 164 V284"/></g>
+    <g font-size="14" font-family="Hanken Grotesk,system-ui,sans-serif" fill="#fff" text-anchor="middle">
+      <circle cx="118" cy="258" r="3" fill="#949398"/><text x="118" y="276">Soufflante</text>
+      <circle cx="174" cy="284" r="3" fill="#b9bcc0"/><text x="174" y="302">Compresseur BP</text>
+      <circle cx="242" cy="258" r="3.5" fill="#03BFB5"/><text x="242" y="276" font-weight="600" fill="#7fe3dd">Compresseur HP</text>
+      <circle cx="315" cy="284" r="3" fill="#f0b46a"/><text x="315" y="302">Combustion</text>
+      <circle cx="368" cy="258" r="3" fill="#6f7378"/><text x="368" y="276">Turbine</text>
+      <circle cx="495" cy="284" r="3" fill="#cfe7e6"/><text x="495" y="302">Tuyère</text>
+      <text x="566" y="138">Poussée</text>
+    </g>
+  </svg>
+</div></section>
+
+<section class="band deep" style="padding-top:8px"><div class="wrap">
+  <div class="facts" style="margin-top:0">
+    <div><b>206,3</b><span>cycles de vol : durée de vie moyenne des 100 moteurs suivis jusqu'à la panne</span></div>
+    <div><b>β = 4,41</b><span>taux de défaillance croissant : les pannes viennent de l'usure du compresseur, pas du hasard</span></div>
+    <div><b>97,1&nbsp;%</b><span>des états dégradés détectés par le SVM sur 20 moteurs jamais vus</span></div>
+    <div><b class="a">18,2</b><span>cycles d'erreur sur la RUL (RMSE) avec la forêt aléatoire, deux fois moins qu'un modèle naïf (36,8)</span></div>
+  </div>
+</div></section>
+
+<nav class="subnav" aria-label="Sections du projet"><div class="wrap">
+  <a href="#contexte">Contexte</a><a href="#systeme">Système</a><a href="#donnees">Données</a><a href="#modeles">Modèles</a><a href="#fmds">Analyse FMDS</a><a href="#diagnostic">Diagnostic et pronostic</a><a href="#matlab">Python et MATLAB</a><a href="#recommandations">Recommandations</a><a href="#conclusion">Conclusion</a><a href="#figures">Figures</a><a href="#equipe-projet">Équipe</a>
+</div></nav>
+
+<section class="band"><div class="wrap">
+
+  <article class="psec" id="contexte"><header><span class="n">1</span><h2>Contexte et problématique</h2></header><div>
+    <p>La maintenance prédictive permet d'intervenir juste avant la panne, ce qui réduit les arrêts non planifiés. En aéronautique, l'arrêt imprévu d'un moteur coûte cher et peut poser un problème de sécurité : estimer sa fiabilité et prédire sa durée de vie restante y est particulièrement utile. L'étude porte sur un seul mode de défaillance, la dégradation du compresseur haute pression.</p>
+    <p class="pq">À partir de mesures de capteurs sur un moteur dont le compresseur haute pression s'use, peut-on estimer sa fiabilité et prédire combien de cycles de vol il lui reste avant la panne ?</p>
+    <h3>Objectifs</h3>
+    <ol>
+      <li>Estimer les indices FMDS du moteur : fiabilité R(t), MTBF, taux de défaillance, MTTR, taux de réparation et disponibilité.</li>
+      <li>Modéliser les durées de vie par Kaplan-Meier et par une loi de Weibull (maximum de vraisemblance), en tenant compte de la censure.</li>
+      <li>Distinguer un moteur sain d'un moteur dégradé (diagnostic).</li>
+      <li>Estimer la durée de vie résiduelle, la RUL (pronostic).</li>
+      <li>Valider les modèles sur des données de test et en déduire des recommandations de maintenance.</li>
+    </ol>
+    <h3>Démarche</h3>
+    <div class="flow">
+      <div><b>1 · Système</b><span>Turboréacteur, défaillance du compresseur HP, données</span></div>
+      <div><b>2 · Données</b><span>Prétraitement et entraînement des modèles</span></div>
+      <div><b>3 · FMDS</b><span>Calcul des lois de fiabilité</span></div>
+      <div><b>4 · Résultats</b><span>Validation, interprétation, recommandations</span></div>
+    </div>
+  </div></article>
+
+  <article class="psec" id="systeme"><header><span class="n">2</span><h2>Le système étudié</h2></header><div>
+    <p>Le turboréacteur double flux est le moteur qui fait voler l'avion. La soufflante aspire l'air, les compresseurs basse puis haute pression le compriment, le carburant brûle dans la chambre de combustion, et les gaz chauds entraînent la turbine avant d'être éjectés pour produire la poussée. Des capteurs mesurent températures, pressions et vitesses.</p>
+    <p>Le <b>compresseur haute pression</b> se trouve juste avant la chambre de combustion ; il est entraîné par la turbine via un arbre et augmente fortement la pression de l'air.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Sous-système</th><th>Mode de défaillance</th><th>Cause</th><th>Effet</th></tr></thead>
+      <tbody><tr><td>Compresseur haute pression</td><td>Perte d'efficacité : les aubes s'usent ou s'encrassent, l'air est moins bien comprimé</td><td>Poussière, érosion, particules, usure</td><td>Moteur moins efficace : certaines températures montent, certaines pressions baissent, jusqu'à la panne</td></tr></tbody>
+    </table></div>
+    <h3>Les capteurs qui révèlent l'usure</h3>
+    <p>Les plus liés au compresseur HP sont placés à sa sortie, à la station 30 (T = température, P = pression).</p>
+    <div class="scroll"><table>
+      <thead><tr><th class="n">N°</th><th>Symbole</th><th>Grandeur mesurée</th><th>Avec l'usure</th></tr></thead>
+      <tbody>
+        <tr><td class="n">3</td><td>T30</td><td>Température en sortie du compresseur HP</td><td class="up">↑ monte</td></tr>
+        <tr><td class="n">7</td><td>P30</td><td>Pression totale en sortie du compresseur HP</td><td class="dn">↓ baisse</td></tr>
+        <tr><td class="n">11</td><td>Ps30</td><td>Pression statique en sortie du compresseur HP</td><td class="up">↑ monte</td></tr>
+        <tr><td class="n">12</td><td>phi</td><td>Débit de carburant / Ps30</td><td class="dn">↓ baisse</td></tr>
+        <tr><td class="n">4</td><td>T50</td><td>Température en sortie de turbine</td><td class="up">↑ monte</td></tr>
+      </tbody>
+    </table></div>
+  </div></article>
+
+  <article class="psec" id="donnees"><header><span class="n">3</span><h2>Données et prétraitement</h2></header><div>
+    <p>Les données viennent du jeu <b>NASA C-MAPSS</b>, sous-ensemble <b>FD001</b> : des moteurs simulés par ordinateur et suivis cycle par cycle jusqu'à la panne, avec une seule condition de vol et un seul mode de défaillance. Chaque ligne donne le numéro du moteur, le cycle, 3 réglages de fonctionnement et 21 capteurs.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Fichier</th><th>Rôle</th><th>Contenu</th></tr></thead>
+      <tbody>
+        <tr><td>train_FD001.txt</td><td>Entraînement et fiabilité</td><td>100 moteurs suivis jusqu'à la panne (20 631 lignes)</td></tr>
+        <tr><td>test_FD001.txt</td><td>Test des modèles</td><td>100 moteurs arrêtés avant la panne, donc censurés à droite (13 096 lignes)</td></tr>
+        <tr><td>RUL_FD001.txt</td><td>Référence de validation</td><td>RUL réelle de chacun des 100 moteurs de test</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Les six étapes du prétraitement</h3>
+    <ol>
+      <li><b>Contrôle qualité</b> : aucune valeur manquante, aucun doublon.</li>
+      <li><b>Capteurs constants retirés</b> : 7 sur 21 ne varient pas ; 14 sont conservés.</li>
+      <li><b>RUL</b> = dernier cycle du moteur − cycle courant.</li>
+      <li><b>Étiquette</b> : « dégradé » si RUL ≤ 30 cycles, sinon « sain » (17 531 lignes saines, 3 100 dégradées).</li>
+      <li><b>Normalisation min-max</b> calculée sur l'entraînement seulement, puis appliquée au test, pour éviter toute fuite d'information.</li>
+      <li><b>Séparation par moteur</b> pour le diagnostic : 80 moteurs pour apprendre, 20 pour valider.</li>
+    </ol>
+    <div class="infig"><figure class="fig2" tabindex="0" data-f="f2-1"><img src="img/turbo/f2-1.jpg" alt="Capteurs Ps30 et P30 du moteur 1 jusqu'à la panne" loading="lazy"><figcaption><b>Fig. 2.1</b> · Capteur 11 (Ps30) et capteur 7 (P30) du moteur 1 jusqu'à la panne : l'un monte, l'autre baisse, signature de l'usure du compresseur HP.</figcaption></figure></div>
+  </div></article>
+
+  <article class="psec" id="modeles"><header><span class="n">4</span><h2>Mise en œuvre en Python</h2></header><div>
+    <p>Un seul programme, <code>projet_fmds.py</code> (numpy, pandas, scipy, scikit-learn, matplotlib), lit les fichiers, fait tous les calculs et produit les figures. La graine aléatoire est fixée : chaque exécution donne exactement les mêmes résultats.</p>
+    <p>Entraîner un modèle, c'est lui montrer des exemples dont on connaît la réponse : en entrée les 14 capteurs d'un moteur à un cycle donné, en sortie l'état (sain ou dégradé) ou la RUL. On l'évalue ensuite uniquement sur des données qu'il n'a jamais vues.</p>
+    <div class="grid g3" style="margin:6px 0 18px">
+      <div class="card"><h3 style="font-size:17px;margin-top:0">Arbre de décision</h3><p class="muted small">Diagnostic. Une suite de questions du type « Ps30 dépasse-t-il telle valeur ? », limitée à 5 niveaux.</p></div>
+      <div class="card"><h3 style="font-size:17px;margin-top:0">SVM à noyau RBF</h3><p class="muted small">Diagnostic. Cherche la meilleure frontière entre points sains et dégradés dans l'espace des 14 capteurs.</p></div>
+      <div class="card"><h3 style="font-size:17px;margin-top:0">Forêt aléatoire</h3><p class="muted small">Pronostic. 200 arbres entraînés sur des parties différentes des données ; la RUL prédite est leur moyenne.</p></div>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>Jeu</th><th>Contenu</th><th>Utilisation</th></tr></thead>
+      <tbody>
+        <tr><td>Apprentissage</td><td>80 moteurs du train (16 435 lignes)</td><td>Entraîner les classifieurs du diagnostic</td></tr>
+        <tr><td>Validation</td><td>20 autres moteurs (4 196 lignes)</td><td>Évaluer le diagnostic</td></tr>
+        <tr><td>Train complet</td><td>100 moteurs (20 631 lignes)</td><td>Entraîner la forêt aléatoire du pronostic</td></tr>
+        <tr><td>Test</td><td>100 moteurs, dernier cycle observé</td><td>Évaluer le pronostic avec RUL_FD001.txt</td></tr>
+      </tbody>
+    </table></div>
+  </div></article>
+
+  <article class="psec" id="fmds"><header><span class="n">5</span><h2>Analyse FMDS</h2></header><div>
+    <p>La fonction de fiabilité R(t), probabilité qu'un moteur fonctionne encore après t cycles, est estimée de deux façons : par Kaplan-Meier, sans hypothèse de loi, puis par une loi de Weibull ajustée par maximum de vraisemblance.</p>
+    <div class="eqs">
+      <div><span>Fiabilité de Weibull</span><b>R(t) = exp[−(t/η)<sup>β</sup>]</b></div>
+      <div><span>Taux de défaillance</span><b>h(t) = (β/η)(t/η)<sup>β−1</sup></b></div>
+      <div><span>Durée de vie moyenne et B10</span><b>η Γ(1 + 1/β) ; η(−ln 0,9)<sup>1/β</sup></b></div>
+      <div><span>Kaplan-Meier</span><b>R̂(t) = ∏<sub>t<sub>i</sub> ≤ t</sub> (1 − d<sub>i</sub>/n<sub>i</sub>)</b></div>
+    </div>
+    <div class="two">
+      <div class="scroll"><table>
+        <thead><tr><th>Indice</th><th class="n">Valeur</th></tr></thead>
+        <tbody>
+          <tr><td>MTBF (durée de vie moyenne)</td><td class="n">206,31 cycles</td></tr>
+          <tr><td>Taux de défaillance moyen</td><td class="n">0,00485 / cycle</td></tr>
+          <tr><td>Weibull, forme β</td><td class="n">4,41</td></tr>
+          <tr><td>Weibull, échelle η</td><td class="n">225,0 cycles</td></tr>
+          <tr><td>MTTF Weibull</td><td class="n">205,1 cycles</td></tr>
+          <tr><td>B10 (10&nbsp;% des moteurs en panne)</td><td class="n">135,1 cycles</td></tr>
+          <tr class="hi"><td>Weibull avec censure : β ; η</td><td class="n">4,82 ; 236,6 cycles</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="fig2" tabindex="0" data-f="f4-1"><img src="img/turbo/f4-1.jpg" alt="Fiabilité : Kaplan-Meier et Weibull" loading="lazy"><figcaption><b>Fig. 4.1</b> · Fiabilité : Kaplan-Meier et loi de Weibull (β = 4,41, η = 225).</figcaption></figure>
+    </div>
+    <h3>Interprétation</h3>
+    <ul>
+      <li>β est nettement supérieur à 1 : le risque de panne augmente avec l'âge. Entre 150 et 250 cycles, h(t) passe de 0,0049 à 0,0281 par cycle (près de 6 fois plus) et la fiabilité chute de 0,846 à 0,204.</li>
+      <li>Weibull suit globalement Kaplan-Meier, avec des écarts entre 150 et 250 cycles : une bonne approximation, sans être parfaite.</li>
+      <li>Avant 135 cycles (B10), moins de 10&nbsp;% des moteurs sont en panne selon Weibull.</li>
+      <li><b>Effet de la censure</b> : en ajoutant les 100 moteurs de test, arrêtés avant la panne, β passe de 4,41 à 4,82 et η de 225,0 à 236,6 cycles. Ignorer ces moteurs sous-estimerait la durée de vie.</li>
+    </ul>
+    <h3>Maintenabilité et disponibilité</h3>
+    <p>C-MAPSS ne contient aucune donnée de réparation : le MTTR est une hypothèse, étudiée sur plusieurs valeurs, avec A = MTBF / (MTBF + MTTR).</p>
+    <div class="bars" role="img" aria-label="Disponibilité selon le MTTR supposé">
+      <div><span>MTTR = 2 cycles</span><em><i style="width:99.04%"></i></em><b>99,04&nbsp;%</b></div>
+      <div><span>MTTR = 5 cycles</span><em><i style="width:97.63%"></i></em><b>97,63&nbsp;%</b></div>
+      <div><span>MTTR = 10 cycles</span><em><i style="width:95.38%"></i></em><b>95,38&nbsp;%</b></div>
+      <div><span>MTTR = 20 cycles</span><em><i style="width:91.16%"></i></em><b>91,16&nbsp;%</b></div>
+    </div>
+    <p>Passer d'un MTTR de 2 à 20 cycles fait perdre environ 8 points de disponibilité : raccourcir les réparations compte autant qu'allonger la durée de vie.</p>
+    <p class="small muted">Sécurité : faute d'indice dans les données, l'équipe retient comme indicateur la part des moteurs dont la panne est prédite trop tard (section 6). Ce n'est pas un indice normalisé.</p>
+  </div></article>
+
+  <article class="psec" id="diagnostic"><header><span class="n">6</span><h2>Diagnostic et pronostic</h2></header><div>
+    <h3 style="margin-top:0">Diagnostic : moteur sain ou dégradé ?</h3>
+    <p>Les classes sont pondérées, car les points dégradés sont minoritaires (3 100 contre 17 531), et la validation porte sur 20 moteurs qui n'ont pas servi à l'apprentissage.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Modèle</th><th class="n">Précision globale</th><th class="n">Dégradés détectés</th><th class="n">Alertes justes</th><th class="n">F1 « dégradé »</th></tr></thead>
+      <tbody>
+        <tr><td>Arbre de décision</td><td class="n">91,1&nbsp;%</td><td class="n">96,1&nbsp;%</td><td class="n">63,1&nbsp;%</td><td class="n">0,762</td></tr>
+        <tr class="hi"><td>SVM</td><td class="n">93,6&nbsp;%</td><td class="n">97,1&nbsp;%</td><td class="n">70,7&nbsp;%</td><td class="n">0,818</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:14px">Le SVM détecte 602 points dégradés sur 620. En contrepartie, 250 points sains sont pris pour des dégradés. Ce compromis est acceptable en maintenance, où manquer une panne coûte plus cher qu'une inspection inutile.</p>
+    <h3>Pronostic : combien de cycles avant la panne ?</h3>
+    <p>La forêt aléatoire prédit la RUL (plafonnée à 125 cycles à l'entraînement) au dernier cycle observé de chacun des 100 moteurs de test. Elle est comparée à un modèle naïf : durée de vie moyenne − cycle actuel. Le score RUL de la NASA pénalise davantage les prédictions trop optimistes.</p>
+    <div class="two">
+      <div>
+        <div class="scroll"><table>
+          <thead><tr><th>Modèle</th><th class="n">RMSE</th><th class="n">Score RUL</th></tr></thead>
+          <tbody>
+            <tr class="hi"><td>Forêt aléatoire</td><td class="n">18,21 cycles</td><td class="n">1 000,8</td></tr>
+            <tr><td>Modèle naïf</td><td class="n">36,79 cycles</td><td class="n">23 169,9</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Capteurs les plus utilisés</h3>
+        <div class="bars" role="img" aria-label="Importance des capteurs pour la forêt aléatoire">
+          <div><span>s11 · Ps30</span><em><i style="width:57.4%"></i></em><b>57,4&nbsp;%</b></div>
+          <div><span>s9 · vitesse Nc</span><em><i style="width:12.9%"></i></em><b>12,9&nbsp;%</b></div>
+          <div><span>s4 · T50</span><em><i style="width:7%"></i></em><b>7,0&nbsp;%</b></div>
+          <div><span>s12 · phi</span><em><i style="width:4.6%"></i></em><b>4,6&nbsp;%</b></div>
+          <div><span>s7 · P30</span><em><i style="width:2.8%"></i></em><b>2,8&nbsp;%</b></div>
+        </div>
+      </div>
+      <figure class="fig2" tabindex="0" data-f="f5-3"><img src="img/turbo/f5-3.jpg" alt="RUL prédite et réelle des 100 moteurs de test" loading="lazy"><figcaption><b>Fig. 5.3</b> · Forêt aléatoire : RUL prédite et réelle des 100 moteurs de test.</figcaption></figure>
+    </div>
+    <p>La forêt aléatoire divise l'erreur par deux par rapport au modèle naïf, et elle est surtout précise quand la panne approche, la zone utile. Elle s'appuie d'abord sur la pression Ps30, mesurée à la sortie du composant qui s'use.</p>
+    <h3>Indicateur de sécurité : la marge</h3>
+    <p>La RUL est surestimée pour 55&nbsp;% des moteurs (erreur moyenne de 14,3 cycles dans ces cas) : intervenir exactement à la RUL prédite serait trop tard pour plus d'un moteur sur deux. Retirer une marge de sécurité réduit cette part :</p>
+    <div class="bars" role="img" aria-label="Part des moteurs prédits trop tard selon la marge de sécurité">
+      <div><span>Sans marge</span><em><i style="width:55%;background:#c25e00"></i></em><b>55&nbsp;%</b></div>
+      <div><span>Marge de 10 cycles</span><em><i style="width:28%;background:#c25e00"></i></em><b>28&nbsp;%</b></div>
+      <div><span>Marge de 15 cycles</span><em><i style="width:18%;background:#c25e00"></i></em><b>18&nbsp;%</b></div>
+      <div><span>Marge de 20 cycles</span><em><i style="width:15%;background:#c25e00"></i></em><b>15&nbsp;%</b></div>
+    </div>
+  </div></article>
+
+  <article class="psec" id="matlab"><header><span class="n">7</span><h2>Python et MATLAB</h2></header><div>
+    <p>L'étude a été programmée une seconde fois sous MATLAB (<code>projet_fmds.m</code>) pour vérifier les résultats avec un autre outil, avec exactement les mêmes choix : mêmes données, mêmes 14 capteurs, même normalisation, mêmes seuils (30 et 125 cycles), mêmes 20 moteurs de validation et mêmes réglages des modèles.</p>
+    <p class="note"><b>Les indicateurs FMDS sont identiques dans les deux outils</b> : MTBF 206,31 cycles, β = 4,409 et η = 225,0, B10 = 135,1 cycles, Weibull avec censure 4,82 ; 236,6, disponibilité 97,63&nbsp;% pour un MTTR de 5 cycles. C'est attendu, car ces calculs sont déterministes, et cela confirme leur exactitude.</p>
+    <p style="margin-top:14px">Pour l'apprentissage automatique, de petits écarts sont normaux : l'arbre est limité en nombre de divisions sous MATLAB et non en profondeur, les algorithmes d'optimisation du SVM diffèrent, et les tirages aléatoires de la forêt ne sont pas les mêmes d'un outil à l'autre.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Critère</th><th>Python</th><th>MATLAB</th></tr></thead>
+      <tbody>
+        <tr><td>Coût</td><td>Gratuit et libre</td><td>Licence payante, avec la Statistics and Machine Learning Toolbox</td></tr>
+        <tr><td>Fiabilité avec censure</td><td>Censure et Kaplan-Meier programmés à la main</td><td>Fonctions prêtes à l'emploi (wblfit, ecdf)</td></tr>
+        <tr><td>Apprentissage automatique</td><td>scikit-learn très complet, réglages fins</td><td>Fonctions intégrées ; certains réglages s'expriment autrement</td></tr>
+        <tr><td>Manipulation des données</td><td>pandas : regroupement par moteur très simple</td><td>Calcul matriciel direct, accumarray</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:14px">Les deux outils mènent aux mêmes conclusions : MATLAB est plus direct pour la fiabilité avec censure, Python est gratuit et offre plus de réglages pour l'apprentissage.</p>
+  </div></article>
+
+  <article class="psec" id="recommandations"><header><span class="n">8</span><h2>Validation, limites et recommandations</h2></header><div>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Contrôle</th><th>Résultat</th></tr></thead>
+      <tbody>
+        <tr><td>MTBF et Weibull</td><td>206,31 cycles contre 205,1 cycles : 0,6&nbsp;% d'écart</td></tr>
+        <tr><td>Test de Kolmogorov-Smirnov</td><td>D = 0,157, p = 0,013 : Weibull est une approximation, non parfaite</td></tr>
+        <tr><td>B10 contre données</td><td>1 seul moteur sur 100 tombe en panne avant 135 cycles : le B10 est une valeur prudente</td></tr>
+        <tr><td>Diagnostic</td><td>SVM à 93,6&nbsp;% sur 20 moteurs mis de côté, 97,1&nbsp;% des dégradés détectés</td></tr>
+        <tr><td>Pronostic</td><td>RMSE de 18,21 cycles contre 36,79 pour le modèle naïf, sur la RUL réelle de la NASA</td></tr>
+        <tr><td>Reproductibilité</td><td>Graine fixée ; tous les chiffres sont produits par le programme</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Limites</h3>
+    <ul>
+      <li>Les données sont simulées : les valeurs valent pour ce moteur simulé, pas pour un moteur réel en service.</li>
+      <li>FD001 ne contient qu'un mode de défaillance et une condition de vol.</li>
+      <li>Le MTTR est une hypothèse : la disponibilité est une analyse de sensibilité.</li>
+      <li>Les seuils de 30 et 125 cycles sont des choix qui influencent les résultats ; le diagnostic n'est validé que sur 20 moteurs.</li>
+    </ul>
+    <h3>Recommandations de maintenance</h3>
+    <ol>
+      <li>Passer d'une maintenance corrective à une <b>maintenance conditionnelle</b> : avec β &gt; 1, attendre la panne n'est pas adapté.</li>
+      <li>Planifier les <b>premières inspections vers 130 cycles</b>, juste avant le B10 de 135 cycles.</li>
+      <li>Déclencher une alerte quand le SVM classe le moteur « dégradé », puis suivre sa RUL prédite.</li>
+      <li>Surveiller en priorité la <b>pression Ps30</b>, le capteur le plus informatif.</li>
+      <li>Garder une <b>marge de 15 à 20 cycles</b> sur la RUL prédite : les moteurs prédits trop tard passent de 55&nbsp;% à 18&nbsp;% ou 15&nbsp;%. La décision doit combiner RUL et alerte du diagnostic.</li>
+      <li>Réduire le MTTR (pièces de rechange, planification de l'atelier) : de 20 à 5 cycles, on gagne environ 6,5 points de disponibilité.</li>
+    </ol>
+  </div></article>
+
+  <article class="psec" id="conclusion"><header><span class="n">9</span><h2>Conclusion et perspectives</h2></header><div>
+    <p>Sur le moteur simulé C-MAPSS FD001, la durée de vie moyenne est de 206,31 cycles et les pannes viennent d'une usure progressive (β = 4,41). La prise en compte de la censure relève la durée de vie caractéristique de 225,0 à 236,6 cycles. Le SVM détecte 97,1&nbsp;% des états dégradés, et la forêt aléatoire prédit la RUL avec 18,2 cycles d'erreur en s'appuyant d'abord sur Ps30. Comme la RUL est surestimée pour 55&nbsp;% des moteurs, une marge de 15 à 20 cycles est nécessaire.</p>
+    <h3>Perspectives</h3>
+    <ul>
+      <li>Tester les sous-ensembles FD002 à FD004 : plusieurs conditions de vol et deux modes de défaillance.</li>
+      <li>Essayer des modèles séquentiels (LSTM) et une validation croisée.</li>
+      <li>Remplacer l'hypothèse de MTTR par des données réelles de réparation, puis appliquer la démarche à des moteurs réels.</li>
+    </ul>
+  </div></article>
+
+</div></section>
+
+<section class="band alt" id="figures"><div class="wrap">
+  <h2>Figures du rapport</h2>
+  <p class="lead">Les figures de résultats du rapport. Cliquez sur une figure pour l'agrandir.</p>
+  <div class="filt" id="filt" role="group" aria-label="Filtrer les figures"></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band" id="equipe-projet"><div class="wrap">
+  <h2>L'équipe du projet</h2>
+  <p class="lead">Élèves ingénieurs GE3 AII, ENSIT. Projet réalisé dans le cadre de la matière Sûreté de fonctionnement et maintenance, encadré par M. Fayçal Ben Hmida.</p>
+  <div class="team" data-team="mohamed-anes-chelbi,nourhene-ghodhbene"></div>
+  <div class="next" style="margin-top:40px">
+    <a class="btn l" href="projet-eolienne.html">← Projet précédent : éolienne offshore</a>
+    <a class="btn p" href="index.html#projets">Tous les projets</a>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <div><b>Portfolio SdF · GE3 AII</b><br><span>École Nationale Supérieure d'Ingénieurs de Tunis · 5, avenue Taha Hussein, Tunis · 2026 – 2027</span></div>
+  <div class="logo"><img src="img/ensit.png" alt="ENSIT" width="160" height="50"></div>
+</div></footer>
+
+<script>
+window.FIGDIR = 'img/turbo/';
+window.FIGS = [
+  ['f2-1', 'Données', 'Fig. 2.1', "Capteur 11 (Ps30) et capteur 7 (P30) du moteur 1, du premier cycle jusqu'à la panne."],
+  ['f4-1', 'FMDS', 'Fig. 4.1', "Fonction de fiabilité : estimateur de Kaplan-Meier et loi de Weibull."],
+  ['f4-2', 'FMDS', 'Fig. 4.2', "Taux de défaillance de la loi de Weibull, croissant : usure."],
+  ['f4-3', 'FMDS', 'Fig. 4.3', "Kaplan-Meier : effet de la censure (train seul, puis train + test)."],
+  ['f5-1', 'Diagnostic', 'Fig. 5.1', "Matrice de confusion de l'arbre de décision."],
+  ['f5-2', 'Diagnostic', 'Fig. 5.2', "Matrice de confusion du SVM."],
+  ['f5-3', 'Pronostic', 'Fig. 5.3', "Forêt aléatoire : RUL prédite et réelle des 100 moteurs de test."]
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>
