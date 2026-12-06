@@ -1,6 +1,6 @@
 /* Partagé par toutes les pages : équipe, galerie de figures, navigation.
    Photo : img/<prenom-nom>.jpg   CV : cv/<prenom-nom>.pdf  (ex. img/sinda-ben-othmen.jpg, cv/sinda-ben-othmen.pdf)
-   LinkedIn : li: '...'   GitHub : gh: '...'   Profil court : bio: '...'   f: true = Élève ingénieure */
+   LinkedIn : li: '...'   GitHub : gh: '...'   Profil court : bio: '...'   f: true = Élève ingénieure   cv: false = pas encore de CV */
 const TEAM = [
   {n: 'Rayen Lamouchi', bio: 'Systèmes embarqués et robotique : STM32 sous FreeRTOS, bus CAN, Linux embarqué, ROS 2 et IA embarquée.',
    li: 'https://linkedin.com/in/lamouchi-rayen-24225a400'},
@@ -26,15 +26,11 @@ document.querySelectorAll('[data-team]').forEach((box, b) => {
     <img class="ph" src="img/${slug(m.n)}.jpg" alt="Photo de ${m.n}" width="120" height="120" data-n="${m.n}">
     <h3>${m.n}</h3><p class="role">Élève ingénieur${m.f ? 'e' : ''} · GE3 AII</p>
     <p class="bio">${m.bio || 'Profil à compléter.'}</p>
-    <div class="act"><span class="soon" id="cv${b}-${i}">CV bientôt disponible</span>
+    <div class="act">${m.cv === false ? '<span class="soon">CV bientôt disponible</span>' : `<a class="btn p" href="cv/${slug(m.n)}.pdf">Voir le CV</a>`}
     ${m.li ? `<a class="btn l" href="${m.li}">LinkedIn</a>` : ''}${m.gh ? `<a class="btn l" href="${m.gh}">GitHub</a>` : ''}</div></div>`).join('');
   box.querySelectorAll('img.ph').forEach(im => {
     const swap = () => { const d = document.createElement('div'); d.className = 'ph ini'; d.setAttribute('aria-hidden', 'true'); d.textContent = ini(im.dataset.n); im.replaceWith(d); };
     if (im.complete && !im.naturalWidth) swap(); else im.addEventListener('error', swap);
-  });
-  list.forEach((m, i) => {
-    const url = `cv/${slug(m.n)}.pdf`;
-    fetch(url, {method: 'HEAD'}).then(r => { if (r.ok) { const a = document.createElement('a'); a.className = 'btn p'; a.href = url; a.textContent = 'Voir le CV'; $(`cv${b}-${i}`).replaceWith(a); } }).catch(() => {});
   });
 });
 
